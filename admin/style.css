@@ -1,0 +1,91 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 16rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+    border-right: 1px solid rgba(255, 215, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 16rem;
+    height: 4rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    z-index: 999;
+}
+
+.content {
+    margin-top: 4rem;
+    margin-left: 16rem;
+    padding: 2rem;
+    background: #f8f8f8;
+    min-height: calc(100vh - 4rem);
+}
+
+/* Luxury additions */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.3rem;
+    background: linear-gradient(90deg, #d4af37 0%, #f9d423 50%, #d4af37 100%);
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    color: #d4af37;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Expensive scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#d4af37, #f9d423);
+    border-radius: 10px;
+}
+
+/* Hover effects for luxury feel */
+.sidebar:hover {
+    box-shadow: 15px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive luxury */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .header, .content {
+        left: 0;
+    }
+    
+    .content {
+        margin-left: 0;
+    }
+}
